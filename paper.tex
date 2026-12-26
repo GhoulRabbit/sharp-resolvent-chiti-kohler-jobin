@@ -1,0 +1,1491 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[hmargin=27mm,top=23mm,bottom=25mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,needspace,fontspec,unicode-math,microtype}
+\usepackage[hidelinks]{hyperref}
+\setmainfont{Times New Roman}
+\setmathfont{texgyretermes-math.otf}
+\setlength{\emergencystretch}{2em}
+\setlength{\parskip}{6bp}
+\setlength{\parindent}{1.15em}
+\raggedbottom
+\widowpenalty=6500
+\clubpenalty=6500
+\AtBeginDocument{\fontsize{12bp}{19bp}\selectfont}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\R}{\mathbb R}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\one}{\mathbf{1}}
+\newcommand{\dsv}{D_{\rm SV}}
+\newcommand{\dkj}{D_{\rm KJ}}
+\newcommand{\dc}{D_{p,q}}
+\newcommand{\tr}{\operatorname{Tr}}
+\newcommand{\dS}{\dd S}
+\newcommand{\dvol}{\dd x}
+\newcommand{\sphere}{\mathbb S}
+\newcommand{\Div}{\operatorname{div}}
+\hypersetup{pdftitle={Sharp stability for Chiti, Kohler-Jobin and resolvent inequalities},pdfauthor={Zirun Nie},pdflang={en}}
+\begin{document}
+\begin{center}
+{\fontsize{19bp}{23bp}\selectfont\bfseries Sharp stability for Chiti, Kohler--Jobin\\ and resolvent inequalities\par}
+\vspace{6pt}{\large Zirun Nie\par}
+{\small Qiuzhen College, Tsinghua University\par}
+\vspace{3pt}Version 1.0, 26 December 2026
+\end{center}
+
+\noindent\textbf{Abstract.}
+We solve Questions Q2 and Q3 of Allen, Kriventsov and Neumayer
+jointly on the Lebesgue and Sobolev scales. For the Saint--Venant deficit, quadratic stability of
+the Dirichlet resolvent from \(L^p\) to \(H^s\), \(s\ge0\), holds
+exactly for \(s<1/2\) and \(n/p+s\le2\), with strict inequality
+in the second condition in dimension two. A logarithmic boundary
+perturbation gives the planar obstruction. We also reduce the powers in the quantitative
+Chiti and Kohler--Jobin inequalities of Amato and coauthors from
+\((p+1)\max\{2,q\}\) and \(4\) to the optimal \(\max\{2,q\}\) and \(2\),
+respectively, and include the upper endpoint \(p=\infty\) for Chiti.
+We locate a common center for intermediate level sets and transfer
+a linear error estimate from an annulus to the entire comparison ball
+by a one-dimensional convexity argument. The critical data estimate
+uses the quotient of a ball solution by the ball torsion function and
+a bilinear identity for the errors of transplantation.
+
+\section{Sharp exponents and function spaces}
+If the torsional rigidity of a set nearly attains the Saint--Venant
+bound, how accurately does the ball predict the solution of every
+Poisson problem on the set? Allen, Kriventsov and Neumayer
+\cite[Theorem 1.2 and \S5.3]{AKN} proved a quadratic estimate for the
+\(L^\infty\)-to-\(L^2\) norm of the difference of the two Dirichlet
+resolvents. Their Open Question on page 3 asks about \(L^p\) data.
+Remark 5.8 asks whether the target can be improved to \(H^s\)
+for some positive \(s\). Their examples rule out \(H^1\) as target and
+\(L^p\) with \(p<n/2\) as source. We settle the two questions along
+the Sobolev and Lebesgue scales, including the critical indices.
+
+Throughout, \(n\ge2\), \(B=B_1(0)\subset\R^n\),
+and \(\Omega\) is a nonempty bounded open set.
+For a scalar \(r>0\) we write \(B_r=B_r(0)\) and for a vector
+\(y\) we write \(B_y=B_1(y)\).
+No boundary regularity or connectedness is assumed. We extend
+functions in \(H^1_0(\Omega)\) by zero. Write \(R_\Omega f\) for the
+weak Dirichlet solution of \(-\Delta v=f\), and set
+\[
+ \tau=R_\Omega1,\qquad T(\Omega)=\int\tau,\qquad
+ b=R_B1=\frac{(1-|x|^2)_+}{2n},\qquad \lambda=\lambda_1(B).
+\]
+Norms and integrals without a domain are taken over \(\R^n\).
+The quantities below use three separate dilations, matching respectively
+the volume, first eigenvalue or torsional rigidity of a ball.
+
+For estimates outside the energy range we test the operator
+norm on smooth compactly supported data, assigning infinite norm
+to any output outside the target space. In the positive range
+the estimates hold on the full input space.
+
+\begin{theorem}[Resolvent stability at fixed volume]\label{th:sv}
+Suppose \(|\Omega|=|B|\) and set \(\dsv=T(B)-T(\Omega)\).
+For the truncated barycenter \(y=x_\Omega\) of
+\cite[(3.1)--(3.2)]{AKN} one has
+\begin{equation}\label{eq:in}
+ \|R_\Omega-R_{B_y}\|_{L^p\to H^s}^2\le C_{n,p,s}\dsv
+\end{equation}
+precisely in the following range of \(1\le p\le\infty\), \(s\ge0\):
+\[
+        0\le s<\tfrac12,\qquad
+ \begin{cases} n/p+s\le2 & (n\ge3),\\
+                2/p+s<2 & (n=2).
+ \end{cases}
+\]
+Here \(H^s=H^s(\R^n)\). The range is unchanged if one can
+optimize the translation for each domain and each pair of exponents.
+\end{theorem}
+
+In particular the \(L^2\)-to-\(L^2\) estimate holds in dimension four.
+Example 5.9 in \cite{AKN} requires \(p<n/2\), strictly. The
+statement about dimension four following that example in
+\cite[Remark 5.10]{AKN} would include equality, which is covered
+by \eqref{eq:in}. The torsional energy convention in
+\cite[(5.16)]{AKN} amounts to multiplying our deficit by \(1/2\).
+
+The same conclusions hold with \(\lambda_1(\Omega)-\lambda\)
+on the right, by the Kohler--Jobin inequality
+\(\lambda_1(\Omega)T(\Omega)^{2/(n+2)}\ge
+\lambda T(B)^{2/(n+2)}\) \cite{KJ,V}. The counterexamples below also
+apply to this Faber--Krahn version. Taking \(p=\infty\) and \(s=0\) in turn gives the answers to
+Q2 along the Sobolev scale and Q3 along the Lebesgue scale.
+The sloping boundary of the joint range does not follow from
+interpolating these two answers. For instance, in dimension three
+the pair \(p=5/3,\ s=1/5\) is admissible and critical.
+
+\begin{theorem}[Chiti stability]\label{th:chiti}
+Let \(1\le q<p\le\infty\). Dilate so that \(u\) is a real Dirichlet
+eigenfunction on \(\Omega\) of eigenvalue \(\lambda\), and let \(z\)
+be the positive first eigenfunction on \(B\).
+Normalize \(\|u\|_q=\|z\|_q=1\). Then
+\begin{equation}\label{eq:chiti}
+ \inf_y\big\||u|-z(\cdot-y)\big\|_q^{\max\{2,q\}}
+       \le C_{n,p,q}\dc,\qquad
+ \dc=1-\frac{\|u\|_p}{\|z\|_p}.
+\end{equation}
+The power is optimal even for first eigenfunctions on connected domains.
+\end{theorem}
+
+For \(p<\infty\) and ground states the deficit in
+\cite[(1.4)]{A} is equivalent to ours after dilation.
+Amato, Barbato, Cristoforoni, Masiello, Nitsch, Trombetti and
+Villone \cite[Theorem 1.1]{A} proved the estimate with power
+\((p+1)\max\{2,q\}\). Our proof recovers the reverse H\"older inequality
+of Chiti \cite{Chiti} along the way. It applies to every mode because
+the absolute value has the required distribution function inequality
+and has a nonnegative Helmholtz defect after extension by zero.
+
+\begin{theorem}[Kohler--Jobin stability]\label{th:kj}
+Suppose \(T(\Omega)=T(B)\) and put
+\(\dkj=\lambda_1(\Omega)-\lambda\). Then
+\begin{equation}\label{eq:kj}
+ \inf_y\|R_\Omega-R_{B_y}\|_{L^\infty\to L^2}^2
+       \le C_n\dkj.
+\end{equation}
+The exponent two is optimal.
+\end{theorem}
+
+Theorem~\ref{th:kj} strengthens the fourth-power estimate of
+\cite[Theorem 1.2]{A}. For their results on disconnected sets
+see also \cite[Corollaries 3.7 and 4.8]{A}. Villone \cite[Corollary 3.2]{V} has recently
+shown that the fixed-eigenvalue torsion deficit controls a Chiti
+deficit and the squared \(L^2\) distance of the rearranged
+eigenfunctions. We use his test function and comparison.
+Two further steps are needed for \eqref{eq:kj}. We recover a center
+in physical space with a linear estimate for the exterior mass.
+Then an energy estimate at the sphere controls all bounded data
+at once.
+
+\subsection*{From a level set to a resolvent}
+A thin distant component of \(\Omega\) can carry considerable volume
+and very little of a first eigenfunction. For this reason we work
+on a fixed interval of intermediate levels. The strong quantitative
+isoperimetric inequality of Fusco and Julin \cite{FJ} controls the
+loss in an integral against a smooth radial test about an optimal
+center. A bound on the normal velocity of the levels lets us use the
+same center throughout the interval. To pass from this interval to
+the mass in the entire ball, we write the spherical mean in a radial
+coordinate in which it is increasing and convex. The supporting-line
+inequality in this coordinate preserves the order of the error.
+
+To see the input restriction, put a source on a small ball of radius
+\(t\) separated from a large ball of nearly unit volume.
+The loss in torsion is of order \(t^n\). An \(L^p\)-normalized
+source on the small component produces a solution whose \(H^s\) norm
+is at least of order \(t^{2+n/2-s-n/p}\). This explains
+\(n/p+s\le2\) but leaves the endpoint open. We prove the endpoint
+for \(n\ge3\) by working at the single scale
+\(r=\dsv^{1/n}\). The error in transplanting the ball solution
+appears twice in a bilinear identity. The two energy estimates
+therefore multiply, restoring the full power of \(r\).
+A second estimate applies directly to the product of the torsion
+error and a quotient of ball solutions. In the plane a local
+change of the boundary followed by restoration of the volume
+saves a logarithm over the small-component example.
+
+We write \(A\lesssim B\) for \(A\le CB\), allowing dependence on
+dimension and the fixed exponents or auxiliary intervals.
+All estimates for small positive deficits pass to zero by the
+same inequalities or by taking a positive upper bound for the
+deficit and letting it tend to zero.
+
+
+\section{Radial profiles and level sets}\label{sec:profiles}
+We use \(v=|u|\) under the hypotheses of Theorem~\ref{th:chiti}
+or \(v=\tau\) under those of Theorem~\ref{th:sv}.
+Let \(f(r)\) be the decreasing radial rearrangement of \(v\),
+so that \(|\{v>f(r)\}|=|B_r|\) on its positive range.
+Write \(z(r)\) for the radial comparison function, either the ball
+eigenfunction of Theorem~\ref{th:chiti} or \(b(r)\).
+Define
+\[
+ S(r)=|\partial B_r|,\quad E_r=\{v>f(r)\},\quad
+ Q(r)=
+ \begin{cases}
+ \lambda\int_{B_r}f &\text{for an eigenfunction},\\
+ |B_r| &\text{for torsion}.
+ \end{cases}
+\]
+A radial profile used inside a spatial integral denotes the
+corresponding radial function.
+
+\begin{lemma}[Level velocity]\label{lem:velocity}
+On compact subintervals of its positive range away from zero,
+\(f\) is absolutely continuous. For almost every such radius,
+with \(a_r=-f'(r)/|\nabla v|\) on the level surface, we have
+\begin{align}
+ &\int_{\partial^*E_r}a_r\dd S=S(r),\qquad
+ \int_{\partial^*E_r}a_r^{-1}\dd S=\frac{Q(r)}{-f'(r)},\label{eq:speed}\\
+ &0\le e(r):=1+\frac{S(r) f'(r)}{Q(r)}<1,\qquad
+ P(E_r)^2\le\frac{S(r)^2}{1-e(r)}. \label{eq:leveldef}
+\end{align}
+For every bounded measurable \(F\) the function
+\(\int_{E_r}F\) is locally absolutely continuous there, with
+derivative \(\int_{\partial^*E_r} F a_r\dd S\) almost everywhere.
+\end{lemma}
+\begin{proof}
+Both functions are bounded. For eigenfunctions this follows, for
+example, by domination of the Dirichlet heat semigroup by the free
+one, and for torsion by comparison with a containing ball. On each
+component where \(v\) is positive it is analytic and nonconstant,
+so the positive critical set is null. Coarea for the zero extension
+gives, for almost every \(t>0\) below the essential maximum,
+\[
+ -\frac{\dd}{\dd t}|\{v>t\}|=\int_{v=t}|\nabla v|^{-1}\dd S,\qquad
+ \int_{v=t}|\nabla v|\dd S=
+ \begin{cases}\lambda\int_{\{v>t\}} v & (v=|u|),\\
+ |\{v>t\}| & (v=\tau).
+ \end{cases}
+\]
+The second identity follows by testing with the linear truncation
+from zero to one on \(t<v<t+h\), inserting the sign of \(u\)
+for an eigenfunction, then letting \(h\downarrow0\).
+Level surfaces here and below may be taken inside \(\Omega\).
+Indeed the perimeter measure outside \(\Omega\) integrates to zero
+in the coarea formula. Inside, regular levels give the reduced boundary
+up to a null set. These statements hold for arbitrary open sets by
+the Sobolev coarea formula, as in \cite{EG}.
+The distribution function is absolutely continuous on the positive
+range by coarea, and the isoperimetric inequality and Cauchy--Schwarz
+give a strictly negative derivative almost everywhere. Its inverse
+is thus locally absolutely continuous. The same calculation with
+\(F\) gives the derivative assertion. Changing variables gives
+\eqref{eq:speed}, and another application of Cauchy--Schwarz and
+isoperimetry proves \eqref{eq:leveldef}.
+\end{proof}
+
+\begin{lemma}[Profile comparison]\label{lem:profile}
+For an eigenfunction the ratio \(f/z\) is nondecreasing on
+\(0<r<1\), and
+\begin{equation}\label{eq:qerror}
+ \int |f^q-z^q|\lesssim \dc.
+\end{equation}
+For torsion, \(0\le f\le b\) and \(\int|f-b|=\dsv\).
+In either case let \(D\) be the corresponding deficit.
+For every \(0<a<b_0<1\), when \(D\) is sufficiently small,
+\begin{equation}\label{eq:annulus}
+ \sup_{a\le r\le b_0}|f(r)-z(r)|+
+ \int_{B_{b_0}} |f-z|+\int_a^{b_0}e(r)\dd r\lesssim D,
+ \qquad |f'|\lesssim1\quad\text{on }[a,b_0]\ \text{a.e.}
+\end{equation}
+\end{lemma}
+\begin{proof}
+In the torsion case \(-f'(r)\le r/n\) and \(f(1)=0\), giving
+Talenti's comparison \cite{Talenti}. Here \(b-f\) is nonnegative
+and nonincreasing, giving the uniform bound away from zero.
+
+In the eigenfunction case put
+\(F(r)=\int_0^r f(t)t^{n-1}\dd t\) and define \(Z\) from \(z\)
+in the same way. Extend the profile by zero beyond its support.
+It tends to zero at the end of its positive range, since a Sobolev
+function taking no values in an interval between zero and its
+essential maximum would give a nonconstant truncation with zero
+gradient. By \eqref{eq:leveldef},
+\[
+ (r^{1-n}F')'+\lambda r^{1-n}F\ge0,
+ \qquad (r^{1-n}Z')'+\lambda r^{1-n}Z=0\quad(0<r<1).
+\]
+The Wronskian \(r^{1-n}(ZF'-FZ')\) increases from zero, giving
+\(f/z\ge F/Z\) and in particular \(f>0\) on \((0,1)\).
+Since \(z'<0\), we have
+\(f'\ge (F/Z)z'\ge(f/z)z'\).
+The monotonicity and the normalization give \(f(0)\le z(0)\).
+
+To prove \eqref{eq:qerror} first take \(p<\infty\).
+Set \(A=f^q\), \(C=z^q\) and \(k=p/q>1\). The two profiles have
+equal integrals, with \(A\le C\) before a crossing radius
+\(r_0\in[0,1]\) and \(A\ge C\) thereafter. Put
+\[
+ L(r)=k\int_0^1\big((1-t)A(r)+tC(r)\big)^{k-1}\dd t.
+\]
+This is decreasing, and
+\[
+ \int(z^p-f^p)=\int (C-A)(L-L(r_0))\ge0.
+\]
+If \(r_0\ge1/2\), then \(L-L(r_0)\ge c>0\) on \(r\le1/4\).
+This follows by restricting \(t\) to \([1/2,1]\), using the fixed
+drop of \(C\) and the boundedness of both profiles.
+A fixed fraction of \(\int(C-A)_+\) lies there, since
+\((1-A/C)_+\) is nonincreasing with respect to the radial variable.
+If \(r_0<1/2\), then \(L(r_0)-L\ge c\) for \(r\ge3/4\), and
+a fixed fraction of \(\int(A-C)_+\) lies there by the increasing
+ratio on the ball, with any mass outside the ball included.
+Thus \(\int|A-C|\lesssim\int(z^p-f^p)\lesssim\dc\).
+For \(p=\infty\), use \(f\ge(1-\dc)z\) and equality of the
+\(q\)-th moments. In particular, with \(p=\infty\) there is
+no dependence on a constant from the finite-\(p\) argument.
+
+The same ratio argument, using the positive \(z^q\) mass on either
+side of \([a,b_0]\), gives the uniform estimate in
+\eqref{eq:annulus}. The integral over \(B_{b_0}\) follows from
+\(|f^q-z^q|\ge z^{q-1}|f-z|\) there.
+Finally let \(Q_z\) denote \(Q\) for the ball. On this interval
+\(Q=Q_z+O(D)\), \(Q_z\) is bounded below and \(-f'\le Q/S\).
+Integrate \(e=1+Sf'/Q\), replace \(Q\) by \(Q_z\), and integrate
+\((S/Q_z)(f'-z')\) by parts. This gives the claimed \(O(D)\)
+bound since \(1+Sz'/Q_z=0\).
+\end{proof}
+
+\section{One center for the level sets}\label{sec:center}
+Recovering the position of a level by the ordinary barycenter is
+unstable in the presence of distant components. We use a truncated
+first moment and estimate its derivative on a fixed range of radii.
+
+\begin{lemma}[Annular test]\label{lem:test}
+Let \(\psi\ge0\) be a fixed smooth radial function supported in an
+annulus compactly contained in \(0<|x|<1\). For the profiles in
+Lemma~\ref{lem:profile}, there is a center \(y\) such that
+\begin{equation}\label{eq:annulartest}
+ \int v(x)\psi(x-y)\dvol\ge \int z\psi-CD.
+\end{equation}
+One center works for a finite family of such tests, and the
+estimate remains valid if \(y\) is moved by at most \(C_0\sqrt D\),
+with the constant depending also on \(C_0\).
+\end{lemma}
+\begin{proof}
+Choose \(I=[a,b_0]\Subset(0,1)\) containing all the supporting
+radii in its interior. Call \(r\) good if the coarea identities hold
+and \(e(r)\le\eta\), where \(\eta\) is a sufficiently small fixed
+constant. The exceptional set has length \(O(D)\).
+For good radii the strong isoperimetric inequality
+\cite[Theorem 1.1]{FJ} and \eqref{eq:leveldef} give centers \(y_r\)
+such that, with \(K_r=B_r(y_r)\),
+\begin{equation}\label{eq:fj}
+ |E_r\triangle K_r|\lesssim\sqrt{e(r)},\qquad
+ \int_{\partial^*E_r}\left|\nu_{E_r}-
+       \frac{x-y_r}{|x-y_r|}\right|^2\dd S\lesssim e(r).
+\end{equation}
+The second estimate yields
+\begin{equation}\label{eq:weighted}
+ \int_{E_r\triangle K_r}\min\{1,\big||x-y_r|-r\big|\}\dvol\lesssim e(r).
+\end{equation}
+Indeed the divergence theorem for the radial unit vector gives
+\[
+ (n-1)\left(\int_{K_r}\frac{1}{|x-y_r|}
+           -\int_{E_r}\frac{1}{|x-y_r|}\right)
+ =P(K_r)-P(E_r)+\frac12\int_{\partial^*E_r}
+ \left|\nu_{E_r}-\frac{x-y_r}{|x-y_r|}\right|^2\dd S .
+\]
+The vector may be regularized at the center since \(n\ge2\).
+On subtracting \(1/r\) from both integrands, the left side controls
+\eqref{eq:weighted}.
+
+Translate one good center to the origin. By nesting, all good
+comparison balls meet that ball if \(\eta\) is sufficiently small
+in terms of \(a\). Let \(X\) be a smooth bounded vector field equal
+to \(x\) on \(B_4\) and zero outside \(B_5\), and set
+\[
+ m(r)=\frac{1}{|B_r|}\int_{E_r}X .
+\]
+At good radii \(|m(r)-y_r|\lesssim\sqrt{e(r)}\).
+We claim \(|m'(r)|\lesssim\sqrt{e(r)}\) almost everywhere on \(I\).
+Indeed, at good radii
+\[
+ \int_{\partial^*E_r}\frac{(a_r-1)^2}{a_r}\dd S
+ = S(r)+\frac{S(r)}{1-e(r)}-2P(E_r)\lesssim e(r).
+\]
+Thus replacing \(a_r\) by one in the derivative of \(\int_{E_r}X\)
+costs \(O(\sqrt{e(r)})\). To compare \(\int_{\partial^*E_r}X\)
+with the corresponding integral on \(\partial K_r\), use the
+Lipschitz vector field
+\(Y=(x-y_r)/\max(r,|x-y_r|)\). The integral of
+\(1-Y\cdot\nu_{E_r}\) is \(O(\sqrt{e(r)})\) by the divergence
+theorem and the symmetric difference bound. Applying the same
+theorem to each \(X_iY\) proves that the two surface integrals
+differ by \(O(\sqrt{e(r)})\). The integral on \(\partial K_r\)
+is \(S(r)y_r\). This proves the derivative claim on good radii.
+At other radii the boundedness of \(X\) and \(\int a_r=S(r)\)
+give the required bound almost everywhere.
+
+Fix \(|y-m(a)|\le C_0\sqrt D\). By Cauchy--Schwarz and \eqref{eq:annulus},
+\[
+ |y-y_r|\lesssim\sqrt D+\sqrt{e(r)}
+ \quad\text{for all good }r .
+\]
+With \(\psi_y(x)=\psi(x-y)\), we now have
+\begin{equation}\label{eq:leveltest}
+ \left|\int_{E_r}\psi_y-\int_{B_r}\psi\right|
+              \lesssim D+e(r)
+\end{equation}
+for almost every \(r\in I\).
+For good radii first compare \(E_r\) and \(K_r\), subtracting
+the constant \(\psi(r)\) and using \eqref{eq:weighted} and
+\(|y-y_r||E_r\triangle K_r|\). For the remaining change of
+center use Taylor's theorem and \(\int_{B_r}\nabla\psi=0\).
+On bad radii the crude uniform bound suffices.
+
+For smaller radii the comparison integral vanishes. For larger
+ones we use nesting and a good radius above the support of \(\psi\)
+with \(e(r)\lesssim D\), available by \eqref{eq:annulus}.
+Layer cake, \(|f'|\lesssim1\) on \(I\), and \eqref{eq:leveltest}
+now give \(\int v\psi_y\ge\int f\psi-CD\).
+Lemma~\ref{lem:profile} finishes the proof.
+\end{proof}
+
+
+\section{Propagation of the annular estimate}
+For an eigenfunction write \(Z=z\) and \(\Lambda=\lambda\).
+For torsion take \(Z=1\) and \(\Lambda=0\).
+Translate the center of Lemma~\ref{lem:test} to the origin and set
+\(w=v-z\), with \(z=b\) for torsion. In \(B\) the distribution
+\[
+ \mu=(\Delta+\Lambda)w
+\]
+is a nonnegative Radon measure. For \(v=|u|\) test the weak
+eigenvalue equation with
+\(\phi u/(u^2+\epsilon^2)^{1/2}\), \(\phi\ge0\), and let
+\(\epsilon\downarrow0\). For torsion use
+\(\phi\min\{\tau/\epsilon,1\}\), which gives
+\(\Delta\tau\ge-\one_\Omega\) on all of \(\R^n\).
+
+\begin{lemma}[Propagation]\label{lem:prop}
+With a suitable fixed annulus and a single center we have
+\begin{equation}\label{eq:prop}
+ \int_B (v-z)z^{k-1}\ge-CD
+\end{equation}
+for each of finitely many prescribed \(k\ge1\), where the weight
+is one for \(k=1\). In the torsion case,
+\begin{equation}\label{eq:source}
+ \int_B (1-|x|)^2\dd\mu(x)\lesssim \dsv .
+\end{equation}
+\end{lemma}
+\begin{proof}
+Let \(M(r)\) be the average of \(w\) over the sphere of radius \(r\).
+Radial testing, using \((\Delta+\Lambda)Z=0\) in \(B\), gives
+\begin{equation}\label{eq:wronsk}
+ S(r)Z(r)^2(M/Z)'(r)=\int_{B_r} Z\dd\mu
+ \quad\text{for a.e. }0<r<1.
+\end{equation}
+The integration constant vanishes by testing with radial cutoffs
+constant near the origin, or by boundedness of \(M\), since
+\(1/S\) is nonintegrable at zero. In particular \(\mu\) has no
+atom at zero. In the variable
+\[
+ L(r)=\int_{1/2}^r\frac{\dd t}{S(t)Z(t)^2}
+\]
+the function \(M/Z\) has a nondecreasing, nonnegative derivative.
+Denote its increasing convex representative in this variable by \(F\).
+
+The integral in \eqref{eq:prop} is a positive constant times the
+expectation of \(F(L(r))\) for the probability density proportional
+to \(S Z z^{k-1}\) on \((0,1)\).
+The first moment of \(|L|\) is finite. At zero \(L\) has at most
+a logarithmic singularity in dimension two and order \(r^{2-n}\)
+otherwise. At one it is bounded for torsion, and of order
+\((1-r)^{-1}\) for an eigenfunction, for which the density vanishes
+to order \(k\).
+Choose the outer radius \(r_*\) of the test annulus so small that
+\(L(r_*)\) is strictly below all these expectations of \(L\).
+Jensen's inequality and monotonicity bound the required expectations
+from below by \(F(L(r_*))\). For any nonzero nonnegative radial
+test supported in the annulus we have
+\[
+ F(L(r_*))\ge \frac{\int_B w\psi}{\int_B Z\psi}\ge-CD
+\]
+by Lemma~\ref{lem:test}. This proves \eqref{eq:prop}.
+
+For torsion choose \(k=1\) and write \(m\) for the expectation of
+\(L\) and \(a=L(r_*)<m\). Since \(\int_B(\tau-b)\le0\),
+\(\mathbb E F(L)-F(a)\lesssim D\). For an increasing convex
+function this difference dominates
+\[
+ (m-a)F'_+(a)+
+ \int_{(a,L(1))}\mathbb E(L-t)_+\dd F'_+(t),
+\]
+as follows by subtracting a supporting line at \(a\) and retaining
+the remainder on its right. The coefficient
+\(\mathbb E(L-L(r))_+\) is bounded below by \(c(1-r)^2\) for
+\(r\ge r_*\) because \(S\) and \(L'\) there are bounded above
+and below. By \eqref{eq:wronsk}, \(F'_+(a)\) counts the mass
+up to \(r_*\), and the derivative measure on the right is the
+pushforward of the remaining mass. This gives \eqref{eq:source}.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{th:chiti}, upper bound on the distance]
+It suffices to treat small \(D=\dc\).
+Take \(k=\max(2,q)\). By \eqref{eq:qerror} and the uniform bound
+\(f\le z(0)\), we have
+\(\left|\int v^k-\int z^k\right|\lesssim D\).
+For \(t,s\ge0\),
+\(t^k-s^k-ks^{k-1}(t-s)\ge c_k|t-s|^k\).
+Thus \eqref{eq:prop} gives \(\int|v-z|^k\lesssim D\).
+On \(B\) this controls the \(L^q\) distance for \(q\le2\).
+For these exponents,
+\(\int_{B^c}v^q=\int_B(z^q-v^q)\) is \(O(\sqrt D)\),
+which alone would lose a power. To retain the exponent use
+\eqref{eq:prop} with \(k=q\) and
+\(v^q\ge z^q+qz^{q-1}(v-z)\) on \(B\).
+This gives \(\int_{B^c}v^q\lesssim D\), as required.
+\end{proof}
+
+For torsion, \eqref{eq:prop} with \(k=1,2\) and Talenti's
+comparison \(\int\tau^2\le\int b^2\) yield
+\begin{equation}\label{eq:torsdist}
+ \|\tau-b\|_2^2+\int_{B^c}\tau+
+ \int_B(1-|x|)^2\dd(\Delta\tau+1)\lesssim \dsv .
+\end{equation}
+The last term measures how far the zero boundary condition
+penetrates into the ball. It also detects interior defects of zero
+volume.
+
+\section{The torsion trace and Kohler--Jobin stability}\label{sec:trace}
+We first give a general way of passing from torsion to all
+bounded right-hand sides. It does not require a volume constraint.
+
+\begin{lemma}[Exterior mass and boundary trace]\label{lem:trace}
+Suppose \(\|\tau\|_\infty\le C_0\) and put \(A=\int_{B^c}\tau\).
+Then
+\begin{equation}\label{eq:trace}
+ \int_{\partial B}\tau^2\lesssim A,\qquad
+ \|R_\Omega-R_B\|_{L^\infty\to L^2}^2
+   \lesssim A+\|\tau-b\|_2^2 ,
+\end{equation}
+with constants depending only on \(n,C_0\).
+\end{lemma}
+\begin{proof}
+Let \(e=\tau-b\), \(S_0=\int_{\partial B}\tau^2\), and
+\(I=\int e_+|\nabla e_+|^2\).
+In \(\R^n\) one has
+\(-\Delta e\le\one_{\Omega\setminus B}+n^{-1}\dS_{\partial B}\).
+Testing with \(e_+^2\) gives \(2I\le C_0 A+S_0/n\).
+Testing such inequalities with bounded nonnegative Sobolev
+functions of compact support is justified by nonnegative
+approximation and the trace theorem. Integrating \(\tau^2\)
+on exterior rays gives
+\[
+ S_0\le 2\int_{B^c}\tau|\nabla\tau|
+       \le 2\sqrt{A I}.
+\]
+Together these estimates imply \(S_0\lesssim A\).
+
+For real \(|f|\le1\) let \(w=R_\Omega f-R_B f\).
+Both \(e+w\) and \(e-w\) are subharmonic in \(B\), by the
+zero-extension inequality applied to the sources \(1\pm f\).
+Their traces are at most \(2\tau\). Hence
+\(|w|\le 2P_B(\tr\tau)-e\) in \(B\), where \(P_B\) denotes
+harmonic extension. The mean-value property or the Poisson formula
+gives \(\|P_B h\|_{L^2(B)}\lesssim\|h\|_{L^2(\partial B)}\).
+Outside \(B\), \(|w|\le\tau\). This proves \eqref{eq:trace}.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{th:kj}, upper bound on the distance]
+First suppose \(\lambda_1(\Omega)=\lambda\) and write
+\(D=T(\Omega)-T(B)\). We work for small \(D\).
+Take a nonnegative first eigenfunction \(u\), and normalize the
+ball eigenfunction \(z\) and \(u\) by \(z(0)=1\),
+\(\int u=\int z\). We recall Villone's comparison
+\cite[(3.12)--(3.14) and Corollary 3.2]{V}. With
+\(g(z(r))=b(r)\), \(G(t)=\int_0^t(g'(s))^2\dd s\) and
+\(H(t)=2g(t)-\lambda tG(t)\), it gives
+\begin{align}
+ \|z\|_2^2-\|u\|_2^2 &\le \lambda D,\label{eq:villone}\\
+ \int H(u)&\ge T(B). \label{eq:villone2}
+\end{align}
+For clarity, integrating the radial equation gives
+\(g'(z(r))=|B_r|/(\lambda\int_{B_r}z)\).
+Thus \(g\) is Lipschitz, \(g''\le0\),
+\(g'\ge1/\lambda\) and \(\lambda t g'\le1\).
+Consequently
+\(H''=2g''(1-\lambda t g')-2\lambda(g')^2\le-2/\lambda\).
+The single crossing of the profiles with equal integrals implies
+\(\int F(u)\ge\int F(z)\) for concave \(F\) vanishing at zero,
+by subtracting a supporting line at the crossing value.
+Use this for \(F(t)=H(t)+t^2/\lambda\) and for \(H\).
+Testing the eigenfunction equation with \(G(u)\) shows that
+\(\int H(u)=2\int g(u)-\int|\nabla g(u)|^2\), which equals
+\(T(\Omega)-\|\nabla(\tau-g(u))\|_2^2\).
+These computations also apply when \(u\) vanishes on entire
+components.
+
+Now \eqref{eq:villone} controls the \(p=2,q=1\) deficit.
+The proof of Theorem~\ref{th:chiti}, with the fixed normalization
+restored, gives a center such that
+\[
+ \|u-z\|_2^2+\int_{B^c}u\lesssim D .
+\]
+Put \(h=\tau-g(u)\). By \eqref{eq:villone2},
+\(\|\nabla h\|_2^2\le D\), so \(\|h\|_2^2\le D/\lambda\).
+It follows that \(\|\tau-b\|_2^2\lesssim D\). To control the
+exterior mass, we use
+\begin{equation}\label{eq:hardy}
+ \int_\Omega \frac{h^2}{\tau}\le\int_\Omega |\nabla h|^2,
+\end{equation}
+obtained by testing the torsion equation with
+\(h^2/(\tau+\epsilon)\), completing a square and passing to the limit.
+Thus \(A=\int_{B^c}\tau\le CD+\sqrt{AD}\), giving \(A\lesssim D\).
+The global bound on \(\tau\) needed for Lemma~\ref{lem:trace}
+follows by applying the submean inequality to
+\(\tau(x)+|x-x_0|^2/(2n)\) on unit balls and using the bounded
+total torsion. This proves the assertion at fixed eigenvalue.
+
+For \(T(\Omega)=T(B)\), dilate by
+\(a=(\lambda_1(\Omega)/\lambda)^{1/2}\).
+When \(\dkj\) is small,
+\(T(a\Omega)-T(B)=(a^{n+2}-1)T(B)\lesssim\dkj\).
+Rescaling the result gives comparison with a ball of radius
+\(1/a\), since the squared operator norm scales by \(a^{n+4}\).
+For nested balls the absolute difference of the solutions for
+\(|f|\le1\) is bounded by the difference of their torsion
+functions by positivity and domain monotonicity.
+Thus replacing the comparison radius by one costs
+\(O(|a-1|)\) in operator norm.
+For large deficit use
+\(\|R_\Omega\|_{\infty\to2}^2\le T(\Omega)/\lambda_1(\Omega)\),
+by the energy identity and \(|R_\Omega f|\le\tau\).
+\end{proof}
+
+
+\section{A weighted energy estimate and the torsion gradient}\label{sec:calibration}
+We return to \(|\Omega|=|B|\), set \(\epsilon=\dsv\), and use
+the center from \eqref{eq:torsdist}. Write
+\[
+ \rho(x)=\min\{1,\big||x|-1\big|\},\qquad e=\tau-b,\qquad
+ X(x)=
+ \begin{cases}-x/n& (|x|\le1),\\
+              -x/(n|x|^2)& (|x|>1).
+ \end{cases}
+\]
+For \(\epsilon\) bounded below the estimates of
+Theorem~\ref{th:sv} follow from the Sobolev and Poincar\'e
+inequalities for functions of bounded support measure.
+We therefore take \(\epsilon\) small. Constants below are uniform
+in the shape and diameter of \(\Omega\).
+
+\begin{proposition}\label{prop:calibration}
+For \(w=(R_\Omega-R_B)f\), \(|f|\le1\), one has
+\begin{align}
+ \|w\|_2^2+\int\rho|\nabla w|^2 &\lesssim\epsilon,
+       \label{eq:wenergy}\\
+ \int_{\Omega\triangle B}\rho+
+ \int_\Omega|\nabla\tau-X|^2 &\lesssim\epsilon.
+       \label{eq:calibration}
+\end{align}
+\end{proposition}
+\begin{proof}
+The \(L^2\) bound and the trace estimate
+\(\int_{\partial B} w^2\lesssim\epsilon\) follow from
+\eqref{eq:torsdist}, Lemma~\ref{lem:trace} and
+\(|R_\Omega f|\le\tau\). Inside \(B\),
+\(-\mu\le\Delta w\le\mu\), with \(\mu=\Delta\tau+1\).
+Testing with \(bw\) in the ball gives
+\[
+ \int_B b|\nabla w|^2+\frac12\int_B w^2
+   -\frac1{2n}\int_{\partial B}w^2
+   =\langle\Delta w,b R_B f\rangle
+   \le \int_B b^2\dd\mu .
+\]
+Here \(\langle\Delta w,bR_\Omega f\rangle=0\) since the test
+belongs to \(H^1_0(\Omega\cap B)\). This can also be seen by
+approximating \(R_\Omega f\) in \(H^1_0(\Omega)\) and cutting
+off \(b\) at the sphere. The last inequality follows from
+\(|R_Bf|\le b\), by positivity in the Sobolev dual. The last
+integral is \(O(\epsilon)\) by \eqref{eq:source}.
+On the exterior use \(d(x)=1-|x|^{-1}\) and test the equation
+for \(R_\Omega f\) with \(d R_\Omega f\), extending \(d\) by
+zero on \(B\). Integration by parts gives
+\[
+ \int_{B^c}d|\nabla w|^2\lesssim
+ \int_{B^c}(\tau+\tau^2)+\int_{\partial B}w^2\lesssim\epsilon
+\]
+since \(\Delta d\) is bounded there. The two weights are comparable
+to \(\rho\) on their respective sides. This proves \eqref{eq:wenergy}.
+
+On \(B\setminus\Omega\) the torsion function and its gradient vanish
+almost everywhere. Equation \eqref{eq:wenergy} with \(f=1\)
+controls \(\int_{B\setminus\Omega}\rho\) where \(|x|\ge1/2\),
+and the \(L^2\) estimate does so on the remaining part.
+Next, \(X\) is continuous across the sphere with bounded divergence
+and \(\Div X=-1\) on \(B\). Therefore
+\[
+ \int_\Omega\nabla\tau\cdot X=T(\Omega)+O(\epsilon)
+\]
+by \eqref{eq:torsdist}. Expanding the square and using
+\(\int_B|X|^2=T(B)\) and \(|\Omega|=|B|\) yields
+\begin{align*}
+ \int_\Omega|\nabla\tau-X|^2
+ &+\int_{\Omega\setminus B}(n^{-2}-|X|^2)\\
+ &=\int_{B\setminus\Omega}(n^{-2}-|X|^2)+O(\epsilon).
+\end{align*}
+The integrands on the two differences are comparable to \(\rho\).
+This proves \eqref{eq:calibration}.
+\end{proof}
+
+\subsection*{The prescribed center}
+By \eqref{eq:calibration}, splitting the symmetric difference at
+\(\rho=\sqrt\epsilon\) gives \(|\Omega\triangle B|\lesssim\sqrt\epsilon\).
+The truncated barycenter of \cite[(3.1)--(3.2)]{AKN} minimizes
+\(\int_\Omega q_0(|x-y|)\dvol\) over \(y\), where \(q_0\)
+is strictly convex with bounded derivative and equals \(t^2\)
+for \(t\le100\). It satisfies \(|x_\Omega|\lesssim\sqrt\epsilon\)
+by \cite[Lemma 3.1]{AKN}. Indeed the gradient of this functional
+differs from the ball gradient by \(O(|\Omega\triangle B|)\)
+uniformly, and for \(|y|\le1\) the latter is \(2|B|y\).
+Convexity proves the assertion. By the shift provision of
+Lemma~\ref{lem:test}, the argument from \eqref{eq:annulartest}
+through Proposition~\ref{prop:calibration} therefore holds with
+the prescribed center. We use it as origin henceforth.
+
+\section{Estimates at the volume scale}\label{sec:scale}
+To include the plane we use an auxiliary real number \(N\ge n\),
+\(N>2\). We shall take \(N=n\) in dimensions at least three.
+Set
+\[
+ r=\epsilon^{1/N},\qquad
+ K=\frac{2N}{N-2},\quad m=\frac{2(N-1)}{N-2},\quad
+ a=\frac{N}{N-1}.
+\]
+In particular \(2(m-1)=K\) and \(ma=K\). Sobolev inequalities
+with these exponents follow from the usual ones in dimension \(n\)
+on sets of bounded measure, with the full finite range available
+in dimension two. We use
+\(\|\psi\|_2+\|\psi\|_K\lesssim\|\nabla\psi\|_2\)
+for \(\psi\in H^1_0(\Omega)\), by zero extension and
+\(|\Omega|=|B|\). The trace exponent on the sphere is \(m\).
+
+\begin{lemma}\label{lem:critical}
+For \(0<r\ll1\),
+\begin{align}
+ \|e\|_K+\|\tau\|_{L^m(\partial B)}&\lesssim\sqrt\epsilon,
+                   \label{eq:critical}\\
+ 0\le \tau(x)&\lesssim r+(1-|x|)_+\quad\text{a.e.}
+                   \label{eq:point}
+\end{align}
+\end{lemma}
+\begin{proof}
+In \(B\), \(e_+\) has \(H^1\) norm \(O(\sqrt\epsilon)\) by
+\eqref{eq:calibration} and \eqref{eq:torsdist}. Its trace is
+\(\tau\). Thus only the negative part in \(B\) and the exterior
+require proof.
+
+Let \(v=e_-\) in \(B\), a function in \(H^1_0(B)\).
+Put \(J=\sqrt\epsilon\|v\|_K^{m-1}\). Then
+\(\int v^m\lesssim J\) and
+\(\int_{B\cap\Omega}|\nabla(v^m)|\lesssim J\) by Cauchy--Schwarz
+and \eqref{eq:calibration}. On \(B\setminus\Omega\) we have
+\(v=b\), \(\nabla v=\nabla b\) almost everywhere. On
+\(|x|\le1/2\) this bounds \(|\nabla(v^m)|\) there by \(C v^m\).
+Elsewhere on the missing set it is bounded by
+\(C\nabla(v^m)\cdot\nabla b\). This scalar product is nonnegative
+on the whole missing set and
+\[
+ \int_{B\setminus\Omega}\nabla(v^m)\cdot\nabla b
+ =\int_B v^m-\int_{B\cap\Omega}\nabla(v^m)\cdot\nabla b
+ \lesssim J .
+\]
+The \(W^{1,1}\) Sobolev inequality on the zero extension gives
+\(\|v\|_K^m\lesssim J\).
+
+Now put \(V=\|\tau\|_{L^K(B^c)}\),
+\(J'=\sqrt\epsilon V^{m-1}\).
+On the exterior, \(\int_{B^c}\tau^m\lesssim J'\) and
+\(\int \tau^{m-1}|\nabla\tau-X|\lesssim J'\) on
+\(\Omega\setminus B\). For \(|x|\ge2\) the part in \(\Omega\)
+has volume \(O(\epsilon)\) by \eqref{eq:calibration}, so that
+\(\int_{|x|\ge2}\tau^{m-1}|X|\lesssim J'\).
+For \(1<|x|<2\), use \(|X|\lesssim |X|^2\) and
+\[
+ m\int_{\Omega\setminus B}\tau^{m-1}|X|^2
+ \le \int_{B^c}\nabla(\tau^m)\cdot X+CJ'
+ \lesssim J'+\int_{\partial B}\tau^m .
+\]
+The second estimate follows by integration by parts.
+Thus the total variation of \(\tau^m\one_{B^c}\), including the jump,
+is \(O(J'+\epsilon^{m/2})\). The \(BV\) Sobolev inequality gives
+\(V^m\lesssim J'+\epsilon^{m/2}\), proving \eqref{eq:critical}.
+
+Finally use \(-\Delta\tau\le1\) and average on a ball of radius
+\(r\) about \(x\). The average of \(|e|\) is bounded by
+\(C r^{-n/K}\sqrt\epsilon\le C r\), and \(b\) is Lipschitz.
+This gives \eqref{eq:point}.
+\end{proof}
+
+\begin{lemma}[Exterior test functions]\label{lem:exterior}
+For \(\psi\in H^1_0(\Omega)\) with \(\|\nabla\psi\|_2\le1\),
+\begin{equation}\label{eq:exterior}
+ \|\psi\|_{L^a(B^c)}\lesssim\sqrt\epsilon,\qquad
+ \|\psi\|_{L^2(\{|x|>1-2r\})}\lesssim r .
+\end{equation}
+\end{lemma}
+\begin{proof}
+It suffices to prove the estimates for smooth compactly supported
+tests in \(\Omega\). Discarding a set of measure \(O(\epsilon)\)
+from the exterior is harmless by the \(L^K\) bound, since
+\(1/a-1/K=1/2\) and \(1/2-1/K=1/N\).
+
+We record the part of \(\Omega\) on each ray with \(1<t=|x|<2\).
+For almost every direction \(\theta\), \(\tau(t\theta)\) has an
+absolutely continuous representative vanishing on the complement
+of \(\Omega\) in this interval. This follows by approximating in
+\(H^1_0(\Omega)\), taking a subsequence converging in \(H^1(1,2)\)
+along almost every ray and using the one-dimensional embedding.
+We can discard \(t>3/2\), and also the full part of any interval
+reaching \(2\) from below \(3/2\), by the weighted volume bound
+in \eqref{eq:calibration}. On any remaining component interval
+of length \(l\) the integral of
+\(|\partial_t\tau+1/(nt)|^2\) is at least \(c l\)
+by Cauchy--Schwarz if both endpoint values vanish.
+The same holds for an interval starting at one unless
+\(l\le C\tau(\theta)\). Hence the total measure of intervals
+failing this last alternative and of the intervals with two zero
+endpoints is \(O(\epsilon)\).
+
+There remains at most one interval per ray, starting at one and
+ending at a zero of \(\psi\), of length \(l(\theta)\) with
+\(\int_{\sphere^{n-1}}l^m\lesssim\epsilon^{m/2}\) by
+\eqref{eq:critical}. The intervals with \(l>r\) have total
+measure \(O(r^{1-m}\epsilon^{m/2})=O(\epsilon)\).
+On those with \(l\le r\), one-dimensional Poincar\'e gives
+the exterior \(L^2\) bound. For the \(L^a\) bound, write
+\(g(\theta)^2=\int_1^2|\partial_t\psi|^2\dd t\).
+Since \(|\psi|\le\sqrt l\,g\) on the remaining intervals,
+\[
+ \int_{\rm remaining}|\psi|^a
+ \lesssim\int_{l\le r}l^{1+a/2}g^a
+ \lesssim \left(r^{b_1-m}\epsilon^{m/2}\right)^{(2-a)/2}
+ =\epsilon^{a/2},\qquad b_1=\frac{2+a}{2-a}.
+\]
+Here \(b_1-m=N/(N-2)>0\). Finally translate radially across
+the sphere a distance \(2r\) and use the fundamental theorem of
+calculus and the energy of \(\psi\) to include the inner collar
+in the \(L^2\) estimate.
+\end{proof}
+
+
+\section{Transplantation at the critical data exponent}\label{sec:data}
+For a smooth real function \(f\) on \(\R^n\), write \(v_f=R_B f\).
+Let \(b_f=v_f/b\) on \(B\), extended linearly in the data to
+\(\R^n\) by radial reflection in the sphere with a smooth cutoff
+supported in \(|x|<3/2\). Put
+\[
+ T_f=\tau b_f,\qquad W_f=R_\Omega f-T_f .
+\]
+The symbol \(T_f\) denotes a function, distinct from the scalar
+torsional rigidity \(T(\Omega)\).
+We first give the estimates for smooth data so that products used
+as tests belong to the required energy spaces.
+
+The following ball estimates hold for \(1<p<\infty\):
+\begin{equation}\label{eq:quotient}
+ \|b_f\|_{W^{1,p}}\lesssim_p\|f\|_{L^p(B)},\qquad
+ \|\rho\nabla b_f\|_K\lesssim\|f\|_{L^2(B)} .
+\end{equation}
+Indeed the Dirichlet \(W^{2,p}\) estimate on the ball
+\cite[Chapter 9]{GT} controls \(v_f\).
+Near the sphere, \(v_f(t,\theta)/(1-t)\) is the negative average
+of \(\partial_t v_f\) on \([t,1]\). Its radial and angular
+derivatives are controlled in \(L^p\) by the corresponding
+derivatives of \(\partial_t v_f\) by Hardy's averaging inequality.
+Equivalently, write the average as an integral in \(s\in[0,1]\)
+evaluated at \(1-s(1-t)\) and use \(\int_0^1 s^{-1/p}\dd s<\infty\).
+The remaining factor \(2n/(1+t)\) is smooth there.
+The second bound now follows from
+\(b\nabla b_f=\nabla v_f-b_f\nabla b\), Sobolev embedding
+and reflection.
+
+\begin{proposition}[Energy of the residual]\label{prop:residual}
+For \(2\le p\le N\),
+\begin{equation}\label{eq:residual}
+ \|\nabla W_f\|_2+\|e\nabla b_f\|_2
+ \lesssim r^{1+N/2-N/p}\|f\|_p .
+\end{equation}
+\end{proposition}
+\begin{proof}
+It suffices by linear interpolation to treat \(p=2,N\).
+For \(\psi\in C_c^\infty(\Omega)\) with
+\(\|\nabla\psi\|_2\le1\), expand the product and test the
+torsion equation with \(b_f\psi\). Subtract the corresponding
+ball identity. In the latter \(\psi\) is unrestricted at the
+sphere because \(\partial_\nu v_f=b_f\partial_\nu b\) there.
+We obtain
+\begin{equation}\label{eq:resweak}
+ \int\nabla W_f\cdot\nabla\psi
+ =\int_{B^c}(f-b_f)\psi
+   -\int e\nabla b_f\cdot\nabla\psi
+   +\int\psi\nabla b_f\cdot\nabla e .
+\end{equation}
+For \(p=N\), the first term is \(O(\sqrt\epsilon\|f\|_N)\)
+by Lemma~\ref{lem:exterior}. The second has the same bound by
+\eqref{eq:critical}, \eqref{eq:quotient} and \(1/2=1/N+1/K\).
+For the third, use
+\[
+ \nabla e=(\nabla\tau-X)+\one_{B^c}X\quad\text{on }\Omega,
+\]
+followed by \eqref{eq:calibration}, \(\|\psi\|_K\lesssim1\)
+and \(\|\psi\|_{L^a(B^c)}\lesssim\sqrt\epsilon\).
+
+Take \(p=2\) and \(\|f\|_2=1\).
+The exterior term of \eqref{eq:resweak} is \(O(r)\).
+On \(U=\{|x|>1-r\}\) we have \(|e|\lesssim r\)
+and
+\begin{equation}\label{eq:collargrad}
+ \|\psi\nabla e\|_{L^2(U)}\lesssim r .
+\end{equation}
+In fact, take a cutoff \(\chi\) equal to one on \(U\), vanishing
+for \(|x|\le1-2r\) with \(|\nabla\chi|\lesssim r^{-1}\).
+Testing the torsion equation with \(\tau\chi^2\psi^2\) gives
+\[
+ \int \chi^2\psi^2|\nabla\tau|^2
+ \lesssim \int\tau^2|\nabla(\chi\psi)|^2+\int\tau\chi^2\psi^2
+ \lesssim r^2
+\]
+by \eqref{eq:point} and \eqref{eq:exterior}.
+The bounded gradient of \(b\) contributes at most the same order.
+This proves \eqref{eq:collargrad}, so \eqref{eq:quotient}
+controls the contributions on \(U\).
+
+It remains to estimate on \(V=B_{1-r}\).
+If \(2<N<4\), interpolation in \eqref{eq:quotient} gives
+\(\|\nabla b_f\|_{L^N(V)}\lesssim r^{-(N-2)/2}\).
+Use \(e\) in \(L^K\), \(\psi\) in \(L^K\) and
+\(\nabla e\) in \(L^2(\Omega\cap B)\).
+Since \(\sqrt\epsilon\,r^{-(N-2)/2}=r\), both estimates follow.
+
+Suppose now \(N\ge4\), so \(K\le N\).
+On \(V'=B_{1-r/2}\), \(|e|/\rho\lesssim1\)
+by \eqref{eq:point}. Interpolation with
+\(\|e/\rho\|_{L^K(V')}\lesssim\sqrt\epsilon/r\) gives
+\begin{equation}\label{eq:weightedhole}
+ \|e/\rho\|_{L^N(V')}\lesssim r,\qquad
+ \|e/\rho^2\|_{L^N(V')}\lesssim1 .
+\end{equation}
+Combining the first bound with \eqref{eq:quotient} gives
+\(\|e\nabla b_f\|_{L^2(V)}\lesssim r\).
+To treat the last term of \eqref{eq:resweak}, use that \(e\)
+is harmonic in \(\Omega\cap B\). With \(\eta\) equal to one
+on \(V\), supported in \(V'\), and
+\(|\nabla\eta|\lesssim1/\rho\), Caccioppoli's inequality yields
+\[
+ \int_V\frac{\psi^2|\nabla e|^2}{\rho^2}
+ \lesssim\int_{V'} e^2\left|\nabla\left(\frac{\eta\psi}{\rho}\right)\right|^2
+ \lesssim 1+\|e/\rho^2\|_{L^N(V')}^2\|\psi\|_K^2\lesssim1 .
+\]
+On the other hand
+\(\|\psi\nabla e/\rho\|_{L^a(V)}\lesssim\sqrt\epsilon/r\)
+by \eqref{eq:calibration} and H\"older's inequality.
+Interpolating with weight \(2/(N-2)\) on this last estimate gives
+\(\|\psi\nabla e/\rho\|_{L^{K/(K-1)}(V)}\lesssim r\).
+In dimension parameter \(N=4\) the last estimate is already the
+one required. Pair with \(\rho\nabla b_f\) in \(L^K\).
+Taking the supremum over the tests proves the \(L^2\) endpoint
+and hence \eqref{eq:residual}.
+\end{proof}
+
+\section{Fractional regularity at the critical integrability}\label{sec:mixed}
+
+The product \(e b_f\) is the part of \(E f\), with
+\(E=R_\Omega-R_B\), that records the change of the boundary
+condition. Near the sphere a small displacement behaves to first
+order like a jump. The energy of \(e\) alone need not be
+\(O(\epsilon)\). We will control the total variation of a power
+of the entire product. This keeps the integrability cost of
+the jump independent of the integrability of the data.
+
+For \(0\le s<1/2\) put
+\[
+ \delta=\sqrt\epsilon=r^{N/2},\qquad
+ P=\frac{N}{2-s},\quad Q=\frac{N}{1-s},\quad
+ R_s=\frac{2N}{N-2+2s}.
+\]
+Here \(R_s\) is an exponent. A domain as subscript continues
+to denote a Dirichlet resolvent. The critical estimate will be
+\(\|E f\|_{H^s}\lesssim\delta\|f\|_P\).
+
+\begin{lemma}\label{lem:multiplier}
+For smooth data and the indicated exponents,
+\[
+ \|e b_f\|_{H^s}\lesssim\delta\|f\|_P,\qquad
+ \|b_h\|_{R_s}+\|b\nabla b_h\|_{R_s}\lesssim\|h\|_{H^{-s}} .
+\]
+\end{lemma}
+
+\begin{proof}
+The second estimate follows from
+\[
+ \|v_h\|_{H^{2-s}(B)}\lesssim\|h\|_{H^{-s}(\R^n)},\qquad
+ \|\nabla v_h\|_{L^{R_s}(B)}\lesssim\|v_h\|_{H^{2-s}(B)} .
+\]
+For the first of these, interpolate the energy estimate
+\(H^{-1}(\R^n)\to H^1(B)\) with the ball estimate
+\(L^2(\R^n)\to H^2(B)\). One can use a common bounded
+extension on \(H^1(B)\) and \(H^2(B)\) and interpolate on
+\(\R^n\) by the Fourier description of Sobolev spaces.
+The second follows by Sobolev embedding, since \(N\ge n\).
+Use Hardy's averaging inequality as in \eqref{eq:quotient}
+to bound \(v_h/b\) in \(L^{R_s}\) by the gradient, then use
+\(b\nabla b_h=\nabla v_h-b_h\nabla b\) inside the ball.
+
+For the first estimate note that
+\[
+ \|b_f\|_Q+\|b_f\|_{W^{1,P}}\lesssim\|f\|_P
+\]
+by \eqref{eq:quotient} and Sobolev embedding. Since \(Q\ge N\)
+and \(b_f\) is supported in a fixed ball, \eqref{eq:critical}
+gives the \(L^2\) estimate. We take \(s>0\) below.
+
+\smallskip
+\noindent\textit{A variation estimate for the product.}
+Normalize \(\|f\|_P\le1\), put \(g=e b_f\) and set
+\[
+ L=\frac{2N}{N-2s},\qquad d=\frac{2(N-1)}{N-2s}.
+\]
+Thus \(1<d<2<L\). We show
+\begin{equation}\label{eq:bvpower}
+ \|g\|_L\lesssim\delta,\qquad
+ \int|\nabla(|g|^d)|\lesssim\delta^d .
+\end{equation}
+The first estimate follows from \(1/L=1/K+1/Q\).
+For the second, set \(D=\Omega\triangle B\) and
+\(A=\one_\Omega(\nabla\tau-X)\), so \(\|A\|_2\lesssim\delta\)
+by \eqref{eq:calibration}. Since \(e\le0\) on \(B\setminus\Omega\)
+and \(e\ge0\) on \(\Omega\setminus B\), the terms on these
+two regions have the same direction when differentiating the
+absolute power. More precisely,
+\[
+ \nabla(|g|^d)=d\one_D |e|^{d-1}|b_f|^d X+J,
+\]
+where
+\[
+ |J|\le d|e|^{d-1}|b_f|^d |A|
+          +d|e|^d |b_f|^{d-1}|\nabla b_f| .
+\]
+We have \(\|J\|_1\lesssim\delta^d\) by H\"older, since
+\[
+ \frac{d-1}{K}+\frac dQ+\frac12=1,\qquad
+ \frac dK+\frac{d-1}{Q}+\frac1P=1 .
+\]
+Take the scalar product with \(X\) and integrate by parts on
+\(\R^n\). The field and its divergence are bounded, while
+\(b_f\) vanishes outside \(B_{3/2}\). Thus
+\[
+ \int_D |e|^{d-1}|b_f|^d |X|^2
+ \lesssim \int |g|^d+\|J\|_1\lesssim\delta^d.
+\]
+On \(1/2\le |x|\le3/2\), \(|X|\) is bounded below. On the
+remaining part of \(D\) in the support of \(b_f\) we have
+\(|e|=b\ge c>0\), so the contribution is bounded by
+\(C\int |g|^d\). This proves \eqref{eq:bvpower}.
+
+\smallskip
+\noindent\textit{Dyadic truncation.}
+For either sign \(u=g_\pm\), let
+\(u_j=\min\{(u-2^j)_+,2^j\}\),
+\(V_j=|\{u>2^j\}|\) and
+\(A_j=\int_{\{2^j<u<2^{j+1}\}}|\nabla(u^d)|\).
+For any two values of \(u\),
+\[
+ |u(x)-u(y)|^2\lesssim\sum_{j\in\mathbb Z}|u_j(x)-u_j(y)|^2 .
+\]
+Indeed the intervening full dyadic intervals have total length at
+most twice the longest and there are at most two partial intervals.
+The translation bound in \(W^{1,1}\) and the bound by support
+measure give
+\[
+ \int |u_j(x+z)-u_j(x)|^2\dvol
+ \lesssim 2^{2j}\min\{V_j,\,|z|\,2^{-jd}A_j\}.
+\]
+Integrate against \(|z|^{-n-2s}\), splitting where the two bounds
+coincide. The integral at zero converges precisely for \(2s<1\).
+As \(2=L(1-2s)+2sd\), this gives
+\begin{align*}
+ \iint\frac{|u(x)-u(y)|^2}{|x-y|^{n+2s}}\dvol\dd y
+ &\lesssim\sum_j(2^{jL} V_j)^{1-2s} A_j^{2s}\\
+ &\lesssim\|u\|_L^{L(1-2s)}
+          \left(\int|\nabla(u^d)|\right)^{2s}
+ \lesssim\delta^2.
+\end{align*}
+Here \(\sum_j2^{jL}V_j\lesssim\int u^L\) by summing at each
+point. This proves the claim for \(g\) by the difference
+characterization of \(H^s\).
+\end{proof}
+
+\begin{proof}[Proof of the upper bound in Theorem~\ref{th:sv}]
+The key identity for smooth data is
+\begin{align}
+ \int h E f
+ &=\int e(f b_h+h b_f-b_f b_h)
+   -\int (2be+e^2)\nabla b_f\cdot\nabla b_h
+   +\int\nabla W_f\cdot\nabla W_h .\label{eq:bilinear}
+\end{align}
+Indeed, by testing with \(\tau b_f b_h\),
+\[
+ \int\nabla T_f\cdot\nabla T_h
+  =\int \tau b_f b_h+\int \tau^2\nabla b_f\cdot\nabla b_h.
+\]
+Expand the last term of \eqref{eq:bilinear} and subtract the
+corresponding identity for the ball, where \(W_f=W_h=0\).
+
+
+For smooth compactly supported inputs we prove
+\[
+           \left|\int h E f\right|\lesssim
+                 \delta\|f\|_P\|h\|_{H^{-s}} .
+\]
+Normalize both norms to be at most one. All terms linear in \(e\)
+in \eqref{eq:bilinear} are \(O(\delta)\). Use
+Lemma~\ref{lem:multiplier} to pair \(h\) with \(e b_f\).
+For the others use
+\[
+ \frac1P+\frac1K+\frac1{R_s}=1,\qquad
+ \|e\|_K\lesssim\delta,\qquad
+ \|b_f\|_{W^{1,P}}+\|b_h\|_{R_s}+\|b\nabla b_h\|_{R_s}\lesssim1.
+\]
+It remains to match the energy errors at the appropriate scale.
+A direct estimate of either error alone in the target norm would
+lose part of the power of \(\epsilon\).
+
+Choose a smooth compactly supported probability mollifier and
+write \(h=h_0+h_1\), where \(h_0\) is the mollification at
+radius \(r\). Fourier transformation gives
+\[
+ \|h_0\|_2\lesssim r^{-s},\quad
+ \|h_0\|_{H^{-s}}\le1,\quad
+ \|h_1\|_{H^{-1}}\lesssim r^{1-s}.
+\]
+Indeed the first multiplier decays rapidly at frequencies larger
+than \(1/r\), and the second is bounded by \(C\min\{1,r|\xi|\}\).
+If \(P\ge2\) set \(f_0=f\), \(f_1=0\).
+For \(P<2\) use the same splitting for \(f\), so that
+\[
+ \|f_0\|_P\le1,\qquad
+ \|f_0\|_2\lesssim r^{-n(1/P-1/2)}\le r^{N/2+s-2},
+ \qquad \|f_1\|_{H^{-1}}\lesssim r^{N/2+s-1}.
+\]
+The second bound follows by Young's inequality.
+For the third, pair with an \(H^1\) function \(\psi\) and
+transfer the difference to that function. The difference has
+\(L^2\) norm at most \(Cr\|\psi\|_{H^1}\) and \(L^K\) norm at most
+\(C\|\psi\|_{H^1}\). Interpolating to \(P/(P-1)\) gives exactly
+the stated power.
+
+By Proposition~\ref{prop:residual},
+\begin{align*}
+ \|\nabla W_{h_0}\|_2+\|e\nabla b_{h_0}\|_2&\lesssim r^{1-s},\\
+ \|\nabla W_{f_0}\|_2+\|e\nabla b_{f_0}\|_2&\lesssim r^{N/2+s-1}.
+\end{align*}
+In the second line use \(p=P\) if \(P\ge2\) and \(p=2\)
+otherwise. Their product is \(O(r^{N/2})=O(\delta)\).
+Thus \eqref{eq:bilinear} applies to \(f_0,h_0\) with the
+required bound on both quadratic terms.
+
+For the other pairings use the following simpler identities.
+First,
+\[
+ \int h_1 E f_0=\int h_1 e b_{f_0}+\int h_1 W_{f_0}.
+\]
+The first term is \(O(\delta)\) by Lemma~\ref{lem:multiplier}
+since \(\|h_1\|_{H^{-s}}\le2\), and the second by the
+\(H^{-1}\) estimate, Poincar\'e and the residual estimate.
+Next, by self-adjointness,
+\[
+ \int h_0 E f_1=\int f_1 e b_{h_0}+\int f_1 W_{h_0}.
+\]
+Use H\"older with \(P,K,R_s\) for the first term and the
+energy estimates for the second. Finally, by the energy
+bound for each Dirichlet solution,
+\[
+ \left|\int h_1 E f_1\right|
+ \lesssim\|h_1\|_{H^{-1}}\|f_1\|_{H^{-1}}\lesssim\delta .
+\]
+The Poincar\'e constants here depend only on the common volume.
+
+By density and duality this gives the asserted bound at \(P\).
+Take \(N=n\) in dimension at least three. In the plane, for
+any finite \(p>2/(2-s)\), take \(N=(2-s)p>2\).
+Larger exponents, including infinity, follow by restricting the
+data to \(\Omega\cup B\), of bounded measure.
+\end{proof}
+
+\section{Endpoint counterexamples and sharpness}
+We give the examples allowing arbitrary translations of the
+comparison ball. They also explain the two different powers in
+Theorem~\ref{th:chiti}.
+
+\subsection{The Sobolev target and the quadratic power}
+Let
+\[
+ D_t=\{e^{-2t}x_1^2+e^{2t}x_2^2+x_3^2+\cdots+x_n^2<1\},
+ \quad t>0.
+\]
+Its volume is \(|B|\). The torsion function is the positive
+part of one minus the defining quadratic form, divided by
+\(2(e^{-2t}+e^{2t}+n-2)\). Thus
+\(T(B)-T(D_t)=O(t^2)\), and
+\(\lambda_1(D_t)-\lambda=O(t^2)\) by testing with the transported
+radial eigenfunction, whose directional energies are equal.
+In \(L^2\),
+\[
+ \frac{\tau_{D_t}-b}{t}\longrightarrow
+ \one_B\frac{x_1^2-x_2^2}{n}.
+\]
+This follows by dominated convergence. Dilation to equal torsion
+changes the axes by \(O(t^2)\) and gives the same limit.
+If \(\|\tau_{D_t}-b(\cdot-y_t)\|_2=O(t)\), then \(y_t=O(t)\).
+Indeed translation of \(b\) is differentiable in \(L^2\) with
+injective derivative, and translations away from zero stay a
+positive distance away. Passing to \(y_t/t\to v\), the normalized
+difference tends to
+\[
+ \one_B\,\frac{x_1^2-x_2^2-v\cdot x}{n}.
+\]
+It is nonzero, by parity. Its trace from inside is nonzero on an
+open patch, so the zero extension lies outside \(H^{1/2}\).
+For example, integrating the cross-boundary part of the
+\(H^{1/2}\) seminorm over this patch bounds it below by a
+constant times \(\int_0^\eta\dd t/t\).
+A uniform \(H^{1/2}\) bound on the normalized differences would
+contradict weak compactness. This rules out \(s\ge1/2\) in
+\eqref{eq:in} and proves the optimality of the quadratic power in
+\eqref{eq:kj}. Here and below the constant datum may be replaced by a
+smooth cutoff equal to one near both domains. Two balls of fixed
+radius cover them, so the cutoff has uniformly bounded \(L^p\)
+norm for every \(p\ge1\).
+
+\subsection{The small-component obstruction}
+
+Fix \(0\le s<1/2\). We use the following local test. If a ball
+of radius \(t<1\) lies in one domain and is disjoint from the
+other, the \(L^p\)-to-\(H^s\) norm of the resolvent difference
+is bounded below by
+\begin{equation}\label{eq:localball}
+                        c t^{2+n/2-s-n/p}.
+\end{equation}
+Indeed take a nonnegative smooth bump supported there, obtained
+by rescaling a fixed bump and multiplying by \(t^{-n/p}\).
+By comparison with the solution on the small ball, the output
+has absolute value at least \(c t^{2-n/p}\) on the concentric
+half ball. Apply the Sobolev embedding into \(L^{2n/(n-2s)}\).
+
+For \(p<n/(2-s)\), take a ball of radius \((1-t^n)^{1/n}\)
+and a ball of radius \(t\) with centers six units apart, as in
+the small-component construction of \cite[Example 5.9]{AKN}.
+Both the volume-normalized torsion and eigenvalue deficits are
+\(O(t^n)\). A comparison ball meeting the small component
+misses the large one. Otherwise apply \eqref{eq:localball}
+to the small component. The squared norm divided by \(t^n\)
+is unbounded in either case.
+
+\subsection{The logarithmic loss in dimension two}
+
+At \(p=2/(2-s)\) the squared lower bound in \eqref{eq:localball}
+is of order \(t^2\). We build a hole of radius comparable to \(t\)
+at a cost \(o(t^2)\) in both deficits. The missing area has to be
+restored before estimating this cost.
+
+Take \(\xi=(1,0)\), let \(t>0\) be small, and set
+\[
+ \psi_t(x)=
+ \begin{cases}
+ 1 & |x-\xi|\le 2t,\\
+ \dfrac{\log(\sqrt t/|x-\xi|)}{\log(\sqrt t/(2t))}
+      &2t<|x-\xi|<\sqrt t,\\
+ 0 & |x-\xi|\ge\sqrt t .
+ \end{cases}
+\]
+Then \(\int|\nabla\psi_t|^2\lesssim1/|\log t|\).
+Write
+\[
+ U=\{b>t\psi_t\},\qquad w=(b-t\psi_t)_+,\qquad
+ A=|B\setminus U|,\qquad a=(1-A/\pi)^{-1/2}.
+\]
+The missing set lies in a boundary strip of width \(O(t)\)
+within distance \(\sqrt t\) of \(\xi\), so \(A=O(t^{3/2})\).
+It contains the ball of radius \(t/4\) about \((1-t)\xi\).
+The function \(w\) lies in \(H^1_0(U)\) by truncation, and
+the energy identity for the torsion variational principle gives
+\[
+ T(B)-T(U)\le\int_B|\nabla(b-w)|^2
+          \le \frac A4+\frac{Ct^2}{|\log t|}.
+\]
+Here \(|\nabla b|\le1/2\) and \(b-w=t\psi_t\) on \(U\).
+Since \(T(B)=\pi/8\) and \(T(aU)=a^4 T(U)\), the first-order
+term \(A/4\) cancels, giving
+\[
+                    T(B)-T(aU)\lesssim t^2/|\log t|.
+\]
+
+The eigenvalue has the same precision. Normalize the ball
+ground state \(z\) by \(\int_B z^2=1\). The function
+\(F=z/b\) is smooth up to the boundary by radial division.
+Put \(v=F(b-w)\) and use \(z-v\) on \(U\).
+Then \(\|v\|_2=O(t^{3/2})\) by its support and uniform bound.
+On \(B\setminus U\), \(v=z\) and
+\(|\nabla z|^2=|z'(1)|^2+O(t)\). On \(U\),
+\(v=tF\psi_t\), so
+\[
+ \int_B|\nabla v|^2
+ \le |z'(1)|^2 A+C(tA+t^3+t^2/|\log t|).
+\]
+Testing the ball equation against \(x\cdot\nabla z\) and integrating
+by parts gives \(2\pi|z'(1)|^2=2\lambda\).
+The eigenfunction equation cancels the cross terms in the Rayleigh
+quotient. Consequently
+\[
+ \lambda_1(U)-\lambda
+ \le \frac{\int_B(|\nabla v|^2-\lambda v^2)}{\int_B(z-v)^2}
+ \le \frac{\lambda}{\pi} A+\frac{Ct^2}{|\log t|}.
+\]
+After multiplication of \(\lambda_1(U)\) by \(a^{-2}\), the
+linear term again cancels.
+
+Finally \(\|\tau_{aU}-b\|_1=O(A+t^2/|\log t|)=o(t)\).
+To see this, compare both with the torsion of \(aB\), using
+domain monotonicity and the integrals just estimated.
+If an estimate with either deficit held along these domains
+for centers \(y_t\), testing on such a cutoff
+would give \(\|\tau_{aU}-b(\cdot-y_t)\|_1=o(t)\) by the
+bounded measure of the support. Hence \(y_t=o(t)\), since
+the differential of translation of \(b\) into \(L^1\) is
+injective and translations bounded away from zero stay a
+positive distance away. As \(a=1+o(t)\), the ball of radius
+\(t/8\) about \(a(1-t)\xi\) lies in \(B_{y_t}\setminus aU\).
+Equation \eqref{eq:localball} gives a lower bound \(ct\) for
+the operator norm, contradicting \(O(t/\sqrt{|\log t|})\).
+
+\subsection{The Chiti exponent up to two}
+Extend the radial \(z\) analytically across the sphere using its
+radial equation, and put \(Y=(\partial_1^2-\partial_2^2)z\).
+Both \(z\) and \(Y\) solve the same Helmholtz equation.
+The function \(Y\) is even, has spherical mean zero and is
+nonzero since \(z\) is not quadratic. For small \(t\),
+\(z+tY\) is the positive ground state on the domain bounded by
+its nodal surface close to the sphere. Indeed \(z'(1)<0\)
+gives a smooth radial graph by the implicit function theorem,
+and positivity on compact interior sets and monotonicity in the
+outer collar identify its inside. Write \(v_t\) for that ground
+state extended by zero.
+For fixed \(1\le l<\infty\),
+\[
+ \int v_t^l=\int z^l+O_l(t^2).
+\]
+The first variation vanishes by angular integration.
+The moving strip has volume \(O(|t|)\) and both functions there
+are \(O(|t|)\). Away from the strip of sufficiently large constant
+width times \(|t|\), the Taylor remainder is bounded by
+\(C_l t^2 z^{l-2}\) for \(l>1\), which is integrable, and it
+vanishes for \(l=1\). The maximum stays at zero with unchanged
+value, since \(Y(0)=0\), \(\nabla Y(0)=0\), and the Hessian of
+\(z\) there is negative definite.
+Thus \(\dc=O(t^2)\) after normalization. In \(L^q\) the first
+variation is \(\one_B Y\), also after normalization, by dominated
+convergence. As in the ellipsoid argument a translation with
+distance \(O(|t|)\) must have size \(O(|t|)\), and its derivative
+is odd. Consequently the optimal distance is at least \(c|t|\).
+This proves sharpness for \(1\le q\le2\).
+
+\subsection{Two unequal amplitudes}
+Let \(q>2\). On two disjoint unit balls centered six units apart
+consider the \(L^q\)-normalized eigenfunction
+\[
+ u_\eta=\frac{z+\eta z(\cdot-6e_1)}{(1+\eta^q)^{1/q}},
+ \qquad 0<\eta<1/2 .
+\]
+Its deficit is
+\(1-(1+\eta^p)^{1/p}/(1+\eta^q)^{1/q}=O(\eta^q)\)
+with the numerator interpreted as one for \(p=\infty\).
+Every unit ball misses one of the components, giving distance
+at least \(c\eta\).
+
+Here are details ensuring sharpness also for connected sets.
+For each fixed \(\eta\), join the two centers by an open cylinder
+of radius \(h\), overlapping both balls, and allow the second radius
+\(s\) to vary from \(1/2\) to \(3/2\). The positive ground state
+depends continuously in \(L^q\) on \(s\) for fixed small \(h\).
+Indeed along \(s_j\to s\), compact interior tests give the upper
+eigenvalue bound. The normalized zero extensions are bounded in
+\(H^1\) and converge along subsequences in \(L^2\). The limit
+vanishes off the closure of the limiting Lipschitz domain, so
+belongs to its \(H^1_0\). Lower semicontinuity and simplicity
+identify the limit. The uniform \(L^\infty\) bound follows from
+heat domination for \(L^2\)-normalized states since the eigenvalues
+are bounded. This gives convergence for all finite norms.
+As \(h\to0\) and \(s\to s_*\) the same proof gives a limiting
+ground state on the two disjoint balls, because the residual line
+segment has zero volume and the balls have smooth boundary.
+
+For the endpoint radii the fractions of the \(q\)-mass in
+\(x_1>3\) thus tend to zero and one, respectively. Choose \(s(h)\)
+so that this fraction is \(\eta^q/(1+\eta^q)\).
+Every limit of \(s(h)\) must be one, since otherwise the first
+eigenfunction on the limiting pair is supported on the larger ball.
+Consequently the normalized states converge in \(L^q\) and all
+finite \(L^p\) to \(u_\eta\). Dilation to eigenvalue \(\lambda\)
+tends to the identity. For \(p=\infty\) lower semicontinuity of
+the maximum suffices for the upper bound on the deficit.
+Letting \(h\to0\) for fixed \(\eta\), then \(\eta\to0\), proves
+the claimed optimality on connected sets.
+
+\Needspace{8\baselineskip}
+\section*{Acknowledgment}
+I asked for a research problem of broad interest with a substantial
+advance over the available bounds. I also asked that the search be
+guided by earlier successful proofs and extended beyond the initial
+example when the same method applied more widely.
+Astra, an AI assistant from OpenAI, selected the specific problems,
+developed the arguments, checked the sources and drafted this paper.
+A separate reading of the statements by Astra drew attention to the
+prescribed center and the strict inequality in the small-component
+example in \cite{AKN}. Astra then combined the two questions,
+developed the product variation estimate and the planar logarithmic
+example, and checked the endpoint arguments in a separate pass.
+
+\Needspace{9\baselineskip}
+\begin{thebibliography}{10}
+\setlength{\itemsep}{2bp}
+\setlength{\parskip}{0pt}
+\setlength{\parsep}{0pt}
+\raggedright
+\bibitem{AKN}
+M. Allen, D. Kriventsov and R. Neumayer,
+Quantitative resolvent and eigenfunction stability for the
+Faber--Krahn inequality,
+\href{https://arxiv.org/abs/2504.13053}{arXiv:2504.13053} (2025).
+
+\bibitem{A}
+V. Amato, L. Barbato, E. Cristoforoni, A. L. Masiello, C. Nitsch,
+C. Trombetti and F. Villone,
+A unified quantitative approach to Chiti and Kohler--Jobin inequalities,
+\href{https://arxiv.org/abs/2610.31063}{arXiv:2610.31063} (2026).
+
+\bibitem{Chiti}
+G. Chiti, A reverse H\"older inequality for the eigenfunctions of
+linear second order elliptic operators,
+\emph{Z. Angew. Math. Phys.} \textbf{33} (1982), 143--148.
+
+\bibitem{EG}
+L. C. Evans and R. F. Gariepy, \emph{Measure Theory and Fine
+Properties of Functions}, revised edition, CRC Press, 2015.
+
+\bibitem{FJ}
+N. Fusco and V. Julin,
+\href{https://arxiv.org/abs/1111.4866}{A strong form of the
+quantitative isoperimetric inequality},
+\emph{Calc. Var. Partial Differential Equations}
+\textbf{50} (2014), 925--937.
+
+\bibitem{GT}
+D. Gilbarg and N. S. Trudinger, \emph{Elliptic Partial Differential
+Equations of Second Order}, 2nd ed., Springer, 1983.
+
+\bibitem{KJ}
+M.-T. Kohler-Jobin, Une m\'ethode de comparaison isop\'erim\'etrique
+de fonctionnelles de domaines de la physique math\'ematique. I.
+Une d\'emonstration de la conjecture isop\'erim\'etrique
+\(P\lambda^2\ge\pi j_0^4/2\) de P\'olya et Szeg\H{o},
+\emph{Z. Angew. Math. Phys.} \textbf{29} (1978), 757--766.
+
+\bibitem{Talenti}
+G. Talenti, Elliptic equations and rearrangements,
+\emph{Ann. Scuola Norm. Sup. Pisa Cl. Sci.} (4)
+\textbf{3} (1976), 697--718.
+
+\bibitem{V}
+F. Villone, A proof of the Kohler--Jobin inequality via eigenfunction
+rearrangement, \href{https://arxiv.org/abs/2612.24345}{arXiv:2612.24345}
+(2026).
+\end{thebibliography}
+\end{document}

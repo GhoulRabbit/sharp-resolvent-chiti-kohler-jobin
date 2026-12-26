@@ -1,0 +1,7 @@
+Joint data and target exponents verified: 2318
+Rational choices of N verified: 145
+Exact integrated polynomial pairs, both identities: 210
+3D ball quotient tests: 999
+Positive shell kernels tested: 495
+Endpoint dimension tests: 5
+Finite checks completed. The analytic arguments are in the paper.
