@@ -209,7 +209,108 @@ def mixed_exponents():
     return count
 
 
+def fixed_torsion():
+    """Energy, interpolation and concentration powers on fixed-torsion domains."""
+    count = 0
+    half = F(1, 2)
+    for n in map(F, range(2, 38)):
+        d = 1 + n/2  # delta = r^d
+        assert 2*d - n == 2  # exterior mass / energy split
+        for s in [F(j, 28) for j in range(14)] + [half-F(1, 10**6)]:
+            P = n/(1-s)
+            alpha = 2-s-n/2
+            assert half <= 1-1/P and n/P+s == 1
+            assert d*(1-2/P) + 2/P == n/2+s
+            assert d-half >= n/2+s and d == (n/2+s)+(1-s)
+            assert (2*n-1)/(4*n) + 1/(4*n) == half
+            if P > 2:
+                R = 2*n/(n-2+2*s)
+                assert 1/R + 1/P == half
+            else:
+                assert n == 2 and s == 0
+                assert F(3, 8) + half + F(1, 8) == 1
+                assert d-half-half == 1
+            if n > 2:
+                K = 2*n/(n-2)
+                assert 1/K + 1/n == half
+                assert (d-1)*2/n == 1
+                assert 2/n + (1-2/n)/2 == 1-1/K
+                assert alpha+n/K == 1-s
+                if n >= 5:
+                    K2 = 2*n/(n-4)
+                    assert 2/n + 1/K2 == half and 1/n + 1/K2 == 1/K
+                elif n == 4:
+                    assert F(1, 6)+F(1, 12) == 1/K
+                    assert (d-F(3, 2))*F(2, 3) == 1
+                else:
+                    assert d-F(3, 2) == 1
+            if alpha < 0:
+                q_star = -n/alpha
+                assert q_star > K and alpha+n/q_star == 0
+            inv_q_values = {F(0), F(1, 300), F(1, 6), half, 1-1/P, F(1)}
+            if n == 3:
+                p_star = 24/(23+2*s)
+                q_inv = 1-1/p_star
+                assert (alpha+3*q_inv)/5 == 3*q_inv
+                inv_q_values.add(q_inv)
+            for iq in sorted(inv_q_values):
+                ip = 1-iq
+                beta = 2+n/2-s-n*ip
+                assert beta == alpha+n*iq
+                assert (beta >= d) == (n*ip+s <= 1)
+                if ip <= 1/P:
+                    assert d*(1-2*ip)+2*ip >= n/2+s
+                elif ip <= half+1/n and ip < 1:
+                    assert d - n*(ip-1/P) == beta
+                    assert 1+n/2-n*ip + 1-s == beta
+                    if n == 2 and iq < F(2, 5):
+                        theta = 4*iq/(2-iq)
+                        assert theta*F(2, 5)+(1-theta)*iq/5 == iq
+                        assert theta > 2*iq
+                elif n >= 3 and beta > 0:
+                    a = n*(half-iq)/2
+                    assert half < a < 1-s/2
+                    assert 2*(1-a-s/2) == 1-s + 2*(half-a) == beta
+                if n == 3:
+                    # l^{alpha*q-9}, with a strict margin at the transition.
+                    assert (beta/5 < 3*iq) == (ip < (23+2*s)/24)
+                    if iq:
+                        assert min(15*iq, 15*iq+alpha-9*iq) >= min(beta,15*iq)
+                elif n == 4 and s == 0:
+                    assert 4*d-6 >= 4
+                count += 1
+    return count
+
+
+def interior_holes():
+    """Solve the 3D annulus exactly and restore torsion by a dilation.
+
+    Common factor 4*pi is suppressed. The radial ground state on [l,1]
+    is proportional to sin(pi*(r-l)/(1-l))/r. Ratios of fifth powers of
+    the eigenvalues after the dilation are rational.
+    """
+    count = 0
+    for j in range(5, 35):
+        l = F(1, 2**j)
+        A, B = 1+l+l*l, l*(1+l)
+        def value(t):
+            return (A-t*t-B/t)/6
+        assert value(l) == value(F(1)) == 0 and value(F(1, 2)) > 0
+        mass = (A*(1-l**3)/3 - (1-l**5)/5 - B*(1-l*l)/2)/6
+        energy = (4*(1-l**5)/5 - 2*B*(1-l*l) + B*B*(1/l-1))/36
+        assert mass == energy
+        ratio = 45*mass
+        assert 0 < ratio < 1
+        assert abs((1-ratio)/l-F(5, 4)) < 4*l
+        fifth = ratio**2/(1-l)**10
+        assert abs((fifth-1)/l-F(15, 2)) < 60*l
+        count += 1
+    return count
+
+ 
 if __name__ == "__main__":
+    print("Fixed torsion power checks:", fixed_torsion())
+    print("Exact three-dimensional annuli:", interior_holes())
     print("Joint data and target exponents verified:", mixed_exponents())
     print("Rational choices of N verified:", exponents())
     print("Exact integrated polynomial pairs, both identities:", identities())

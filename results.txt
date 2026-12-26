@@ -1,3 +1,5 @@
+Fixed torsion power checks: 3254
+Exact three-dimensional annuli: 30
 Joint data and target exponents verified: 2318
 Rational choices of N verified: 145
 Exact integrated polynomial pairs, both identities: 210

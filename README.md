@@ -1,25 +1,25 @@
 # Sharp stability for Chiti, Kohler–Jobin and resolvent inequalities
 
-Zirun Nie · Qiuzhen College, Tsinghua University · Version 1.0, 26 December 2026
+Zirun Nie · Qiuzhen College, Tsinghua University · Version 2.0, 26 December 2026
 
-[Paper](paper.pdf) · [Source](paper.tex) · [Checksums](SHA256SUMS)
+[Paper](paper.pdf) · [XeLaTeX source](paper.tex) · [First edition](https://github.com/GhoulRabbit/sharp-resolvent-chiti-kohler-jobin/tree/v1.0) · [Checksums](SHA256SUMS)
 
-We answer the two resolvent questions of Allen, Kriventsov and Neumayer jointly on the Lebesgue and Sobolev scales and give the optimal stability powers for the Chiti and Kohler–Jobin inequalities.
+We determine the sharp resolvent stability ranges for fixed volume and fixed torsional rigidity, all deficit powers at fixed torsion below half a derivative, and the optimal Chiti powers.
 
+## The fixed-torsion problem
 
+The [two original questions](https://arxiv.org/pdf/2504.13053#page=17) concern the volume constraint. For the Kohler–Jobin deficit at fixed torsional rigidity, [Amato and coauthors](https://arxiv.org/pdf/2610.31063#page=4) proved a fourth-power estimate on bounded data with target L². The first edition obtained the optimal quadratic power there. Version 2 determines the full quadratic range and gives the optimal powers, including zero rates and unbounded norms, for all input indices below half a derivative in the target. Theorem 1.3 and Sections 10 and 11 give the statements, upper bounds and examples.
 
 ## Verification
 
-Compile paper.tex with XeLaTeX until the references stabilize. The fonts are Times New Roman and TeX Gyre Termes Math. The paper gives mathematical proofs. This version does not include a Lean formalization.
-
-The [verification notes](VERIFICATION.md) include the source comparisons and a guide to [the finite checks](checks.py). The recorded output is in [results.txt](results.txt).
+Run XeLaTeX until cross-references stabilize. The manuscript uses Times New Roman and TeX Gyre Termes Math. The [verification notes](VERIFICATION.md) describe source comparisons, [checks.py](checks.py) and the [recorded results](results.txt), including the additional exponent checks and exact radial solutions on three-dimensional annuli. The mathematical proofs are in the paper. This edition does not include a Lean formalization.
 
 ## Problem and version links
 
-[Allen, Kriventsov and Neumayer, Section 5.3, Questions Q2 and Q3](https://arxiv.org/pdf/2504.13053#page=17) · [Paper page](https://ghoulrabbit.github.io/sharp-resolvent-chiti-kohler-jobin/) · [Version 1.0](https://github.com/GhoulRabbit/sharp-resolvent-chiti-kohler-jobin/tree/v1.0) · [Citation](CITATION.cff)
+[Allen, Kriventsov and Neumayer, Section 5.3, Questions Q2 and Q3](https://arxiv.org/pdf/2504.13053#page=17) · [Paper page](https://ghoulrabbit.github.io/sharp-resolvent-chiti-kohler-jobin/) · [Version 2.0](https://github.com/GhoulRabbit/sharp-resolvent-chiti-kohler-jobin/tree/v2.0) · [Citation](CITATION.cff)
 
-For which inputs Lᵖ and targets Hˢ is the squared Dirichlet resolvent distance to the ball controlled by the Saint-Venant or Faber-Krahn deficit? For s ≥ 0 one needs exactly s < 1/2 and n/p + s ≤ 2, with strict inequality in the second condition in dimension two. We prove this for the prescribed center and give sharp examples even after optimizing translations. The optimal power for Chiti stability is max{2,q}, including p = ∞. For Kohler–Jobin resolvent stability the power is two.
+Which data Lᵖ and targets Hˢ give quadratic resolvent stability at fixed volume or fixed torsional rigidity? What are the optimal powers outside the quadratic range at fixed torsion? For s ≥ 0 both quadratic estimates require s < 1/2. At fixed volume the remaining condition is n/p + s ≤ 2, strict in the plane. At fixed torsion it is n/p + s ≤ 1. We determine every optimal deficit power for fixed torsion and 0 ≤ s < 1/2, including the transition at p = 24/(23+2s) in dimension three. The sharp power for Chiti stability is max{2,q}, also for p = ∞.
 
-圣维南亏损控制狄利克雷解算子从 Lᵖ 到 Hˢ 的误差平方，当且仅当 0≤s<1/2 且 n/p+s≤2，二维须将后一式改为严格不等式。同样的范围适用于 Faber–Krahn 亏损。Chiti 反向 Hölder 不等式的最优稳定性幂为 max{2,q}，Kohler–Jobin 解算子稳定性幂为 2。
+平方误差受亏损控制时都要求 0≤s<1/2。固定体积还要求 n/p+s≤2，二维取严格不等式。固定扭转刚度则恰好要求 n/p+s≤1。第 2 版还确定了固定扭转刚度下全部输入指数的最优亏损幂。三维的内部小孔与远处小连通分支在 p=24/(23+2s) 处交换主导地位。Chiti 不等式的最优稳定性幂为 max{2,q}。
 
-Zirun Nie. Sharp stability for Chiti, Kohler–Jobin and resolvent inequalities. Preprint, version 1.0, 26 December 2026. https://github.com/GhoulRabbit/sharp-resolvent-chiti-kohler-jobin/tree/v1.0
+Zirun Nie. Sharp stability for Chiti, Kohler–Jobin and resolvent inequalities. Preprint, version 2.0, 26 December 2026. https://github.com/GhoulRabbit/sharp-resolvent-chiti-kohler-jobin/tree/v2.0
